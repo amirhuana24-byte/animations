@@ -1,0 +1,235 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background: black;
+}
+
+/* СЦЕНА */
+.scene {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* НЕБО */
+.sky {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    animation: skyCycle 60s linear infinite;
+}
+
+/* СОЛНЦЕ */
+.sun {
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff9c4, #ffb300);
+    left: 10%;
+    top: 90%;
+    animation: sunMove 60s linear infinite;
+}
+
+/* ОБЛАКА */
+.cloud {
+    position: absolute;
+    width: 260px;
+    height: 70px;
+    background: #fff;
+    border-radius: 100px;
+    opacity: 0.85;
+    animation: clouds 80s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 90px;
+    height: 90px;
+    top: -45px;
+    left: 30px;
+}
+
+.cloud::after {
+    width: 110px;
+    height: 110px;
+    top: -60px;
+    right: 30px;
+}
+
+.c1 { top: 15%; left: -400px; }
+.c2 { top: 28%; left: -700px; animation-duration: 100s; }
+.c3 { top: 40%; left: -1000px; animation-duration: 120s; }
+
+/* ПТИЦЫ */
+.birds {
+    position: absolute;
+    top: 20%;
+    left: -300px;
+    animation: birdsFly 40s linear infinite;
+}
+
+.bird {
+    width: 20px;
+    height: 10px;
+    border-top: 3px solid black;
+    border-radius: 50%;
+    margin: 10px;
+    animation: wing 0.6s ease-in-out infinite;
+}
+
+/* МОРЕ */
+.sea {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 42%;
+    background: linear-gradient(#0d47a1, #002171);
+}
+
+.sea-light {
+    position: absolute;
+    width: 200%;
+    height: 100%;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.15), transparent);
+    animation: seaLight 12s ease-in-out infinite;
+}
+
+/* КОРАБЛЬ */
+.ship {
+    position: absolute;
+    bottom: 22%;
+    left: -500px;
+    width: 420px;
+    height: 160px;
+    animation: shipMove 60s linear infinite;
+}
+
+.ship-hull {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 70px;
+    background: linear-gradient(#3e2723, #1b0000);
+    border-radius: 0 0 60px 60px;
+}
+
+.ship-deck {
+    position: absolute;
+    bottom: 70px;
+    left: 60px;
+    width: 300px;
+    height: 50px;
+    background: #eeeeee;
+}
+
+.windows {
+    position: absolute;
+    bottom: 85px;
+    left: 80px;
+    width: 260px;
+    height: 20px;
+    background: repeating-linear-gradient(
+        to right,
+        #ffd54f,
+        #ffd54f 10px,
+        transparent 10px,
+        transparent 20px
+    );
+}
+
+/* ЛЮДИ */
+.people {
+    position: absolute;
+    bottom: 120px;
+    left: 90px;
+    display: flex;
+    gap: 20px;
+}
+
+.person {
+    width: 8px;
+    height: 20px;
+    background: #212121;
+    border-radius: 4px;
+    animation: personMove 3s ease-in-out infinite;
+}
+
+/* ДЫМ */
+.chimney {
+    position: absolute;
+    bottom: 120px;
+    right: 80px;
+    width: 40px;
+    height: 60px;
+    background: #424242;
+}
+
+.smoke {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    width: 30px;
+    height: 30px;
+    background: rgba(200,200,200,0.6);
+    border-radius: 50%;
+    animation: smoke 4s ease-out infinite;
+}
+
+.smoke:nth-child(2) { animation-delay: 1s; }
+.smoke:nth-child(3) { animation-delay: 2s; }
+
+/* АНИМАЦИИ */
+@keyframes skyCycle {
+    0% { background: #87ceeb; }
+    50% { background: #ffb74d; }
+    100% { background: #0d1b2a; }
+}
+
+@keyframes sunMove {
+    0% { top: 90%; opacity: 1; }
+    50% { top: 10%; }
+    100% { top: 100%; opacity: 0; }
+}
+
+@keyframes clouds {
+    to { transform: translateX(220vw); }
+}
+
+@keyframes shipMove {
+    to { transform: translateX(160vw); }
+}
+
+@keyframes smoke {
+    from { transform: translate(-50%,0) scale(0.6); opacity: 0.6; }
+    to { transform: translate(-50%,-80px) scale(1.4); opacity: 0; }
+}
+
+@keyframes birdsFly {
+    to { transform: translateX(200vw); }
+}
+
+@keyframes wing {
+    50% { transform: rotate(10deg); }
+}
+
+@keyframes personMove {
+    50% { transform: translateY(-3px); }
+}
+
+@keyframes seaLight {
+    0%,100% { transform: translateX(-20%); }
+    50% { transform: translateX(20%); }
+}
